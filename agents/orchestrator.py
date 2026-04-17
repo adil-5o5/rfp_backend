@@ -1,29 +1,43 @@
 from dotenv import load_dotenv
 import os
-from document_processor import extract_text_from_pdf
-from sales_agent import SalesAgent
-from technical_agent import TechnicalAgent
-from pricing_agent import PricingAgent
-from pdf_exporter import create_proposal_pdf
+from core.document_processor import extract_text_from_pdf
+from .sales import SalesAgent
+from .technical import TechnicalAgent
+from .pricing import PricingAgent
+from core.pdf_exporter import create_proposal_pdf
 from langchain_groq import ChatGroq
+from langchain_huggingface import HuggingFaceEmbeddings
 
 load_dotenv()
+
+# Suppress noisy transformers warnings
+import logging
+logging.getLogger("transformers.modeling_utils").setLevel(logging.ERROR)
 
 
 
 class OrchestratorAgent:
     """Coordinates Sales, Technical and Pricing agents, validates outputs, polishes text, and assembles the final proposal."""
 
-    def run_and_export(self, pdf_path: str, output_file: str) -> dict:
-        proposal = self.run(pdf_path)
+    def run_and_export(self, pdf_path: str, output_file: str, persona: str = "Executive", user_feedback: dict = None) -> dict:
+        proposal = self.run(pdf_path, user_feedback=user_feedback, persona=persona)
         print("[4/4] Orchestrator: creating proposal PDF...")
         create_proposal_pdf(proposal, output_file)
+        
+        # Save metadata as JSON for the frontend to consume
+        import json
+        meta_file = output_file.replace('.pdf', '.json')
+        with open(meta_file, 'w') as f:
+            json.dump(proposal, f)
+            
         return proposal
 
     def __init__(self, model_name: str = "gpt-4o-mini"):
-        self.sales = SalesAgent()
-        self.tech = TechnicalAgent()
-        self.pricing = PricingAgent()
+        # Shared embeddings model to prevent redundant loading
+        self.embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
+        self.sales = SalesAgent(embeddings=self.embeddings)
+        self.tech = TechnicalAgent(catalogue_path="data/vortex_catalogue.json", embeddings=self.embeddings)
+        self.pricing = PricingAgent(catalogue_path="data/vortex_catalogue.json")
         self.polish_llm = ChatGroq(temperature=0, model=model_name)
 
     def _validate(self, proposal: dict) -> list:
@@ -36,36 +50,74 @@ class OrchestratorAgent:
             issues.append('No pricing estimates available')
         return issues
 
-    def _polish_section(self, title: str, content: str) -> str:
+    def _polish_section(self, title: str, content: str, persona: str = "Executive") -> str:
+        persona_prompts = {
+            "Executive": "professional, balanced, and clear.",
+            "Disruptor": "bold, forward-thinking, and emphasizing technological disruption and innovation.",
+            "Trusted Advisor": "conservative, detailed, highlighting risk management and engineering excellence.",
+        }
+        tone = persona_prompts.get(persona, persona_prompts["Executive"])
+        
         prompt = (
-            f"You are a senior proposal writer. Expand and enrich the following section titled '{title}' for clarity, professionalism, and persuasive impact. "
+            f"You are a senior proposal writer with a {persona} persona. Expand and enrich the following section titled '{title}' for clarity and professionalism. "
+            f"Your tone should be {tone} "
             "Add best practices, methodology, value propositions, and real-world examples relevant to the section. Use 3-5 paragraphs, include industry insights, and make the content visually engaging and comprehensive for a client proposal.\n\n" + content
         )
         try:
-            resp = self.polish_llm(prompt)
-            text = resp.generations[0][0].text if hasattr(resp, 'generations') else str(resp)
+            resp = self.polish_llm.invoke(prompt)
+            text = resp.content if hasattr(resp, 'content') else str(resp)
             return text.strip()
         except Exception:
             return content
 
-    def run(self, pdf_path: str) -> dict:
+    def extract_only(self, pdf_path: str) -> dict:
+        """Runs only the initial Sales Agent analysis for manual review."""
         text = extract_text_from_pdf(pdf_path)
+        print("[1/1] Orchestrator: initial extraction only...")
+        return self.sales.analyze(text)
 
-        print("[1/4] Sales Agent: extracting and summarizing...")
-        rfp_summary = self.sales.analyze(text)
+    def run(self, pdf_path: str, user_feedback: dict = None, persona: str = "Executive") -> dict:
+        if user_feedback:
+            rfp_summary = user_feedback
+            text = "" # Not needed if we have feedback
+        else:
+            text = extract_text_from_pdf(pdf_path)
+            print("[1/4] Sales Agent: extracting and summarizing...")
+            rfp_summary = self.sales.analyze(text)
 
         print("[2/4] Technical Agent: mapping requirements...")
         tech_mapping = self.tech.map_requirements(rfp_summary.get("requirements", []))
 
         print("[3/4] Pricing Agent: estimating costs...")
-        pricing_report = self.pricing.estimate(rfp_summary.get("requirements", []))
+        pricing_report = self.pricing.estimate(rfp_summary.get("requirements", []), technical_mappings=tech_mapping)
+
+        # Calculate dashboard metrics
+        line_items = pricing_report.get('line_items', [])
+        total_hours = sum(item.get('hours', 0) for item in line_items)
+        
+        reqs = rfp_summary.get("requirements", [])
+        mapped_ids = {m.get('requirement_id') for m in tech_mapping}
+        coverage = (len(mapped_ids) / len(reqs) * 100) if reqs else 100
+
+        # Improved client naming
+        client_name = rfp_summary.get("client")
+        if not client_name or client_name == "Unknown Client":
+            # Use filename (without extension and prefix) as fallback
+            client_name = os.path.basename(pdf_path).split('.')[0].replace('rfp_', '').replace('_', ' ').title()
 
         proposal = {
-            "client": rfp_summary.get("client", "Unknown Client"),
+            "client": client_name,
+            "currency": rfp_summary.get("currency", "USD") or "USD",
             "summary": rfp_summary.get("summary", ""),
-            "requirements": rfp_summary.get("requirements", []),
+            "requirements": reqs,
             "technical_mapping": tech_mapping,
             "pricing": pricing_report,
+            "dashboard_stats": {
+                "technical_coverage": round(coverage, 1),
+                "total_hours": total_hours,
+                "investment_baseline": pricing_report.get('scenarios', {}).get('baseline', 0),
+                "risk_score": 15.0 if coverage > 85 else 45.0 # Mock risk logic for now
+            }
         }
 
         issues = self._validate(proposal)
@@ -78,7 +130,7 @@ class OrchestratorAgent:
         # Polish each section for better readability
         polished_sections = []
         for sec in sections:
-            polished = self._polish_section(sec['title'], sec['content'])
+            polished = self._polish_section(sec['title'], sec['content'], persona=persona)
             polished_sections.append({'title': sec['title'], 'content': polished})
 
         proposal['sections'] = polished_sections
@@ -107,9 +159,9 @@ class OrchestratorAgent:
         # II. The Problem
         reqs = proposal.get("requirements", [])
         if reqs:
-            problems = "\n".join([f"- {r.get('text','')[:600]}" for r in reqs])
+            problems = "\n".join([f"- {r.get('text','')[:300]}..." for r in reqs])
             problem_content = (
-                "The RFP identifies the following objectives and constraints:\n"
+                "The RFP identifies the following core objectives and constraints that must be addressed:\n"
                 f"{problems}\n\n"
                 "**Industry Challenges**\n"
                 "Organizations today face unprecedented challenges: rapid technological change, increasing security threats, and the need to do more with less. "
@@ -139,9 +191,9 @@ class OrchestratorAgent:
                 compliance = m.get('compliance_score', m.get('compliance', ''))
                 solutions.append(
                     f"**Requirement {sid}**\n"
-                    f"- Services: {services}\n"
-                    f"- Approach: {approach}\n"
-                    f"- Compliance Score: {compliance}\n"
+                    f"- **Services**: {services}\n"
+                    f"- **Approach**: {approach}\n"
+                    f"- **Compliance**: {compliance}\n"
                 )
             solution_content = (
                 "Our solution leverages the latest advancements in cloud, automation, and security.\n\n"
@@ -191,7 +243,10 @@ class OrchestratorAgent:
             "**Pricing Methodology**\n"
             "Our pricing is based on a transparent, activity-based costing model. Each requirement is carefully estimated for effort, complexity, and risk. "
             "We offer three pricing scenarios—baseline, competitive, and premium—so you can select the best fit for your budget and risk profile.\n\n"
-            f"{pricing_lines}\n\n"
+            "- **Baseline**: Our most cost-effective recommendation.\n"
+            "- **Competitive**: Balanced performance and value.\n"
+            "- **Premium**: Maximum security and scalability.\n\n"
+            f"**Total Estimated Investment**: {pricing_lines}\n\n"
             "**What’s Included**\n"
             "All scenarios include project management, technical implementation, documentation, and post-go-live support. Optional services such as advanced security, training, and extended support are available upon request."
         )
@@ -235,6 +290,31 @@ class OrchestratorAgent:
         # Optionally add a References section if citations are present
         references = os.getenv("COMPANY_REFERENCES", "[1] Example Reference 1\n[2] Example Reference 2\n[3] Example Reference 3\n[4] Example Reference 4\n[5] Example Reference 5")
         # Check for [cite: in any section content
-        if any('[cite:' in sec['content'] for sec in sections):
+        if (any('[cite:' in sec['content'] for sec in sections)):
             sections.append({"title": "VIII. References", "content": references})
         return sections
+
+    def compare_proposals(self, data_a: dict, data_b: dict) -> dict:
+        """Compares two proposal data structures and returns differences."""
+        reqs_a = {r.get('id', ''): r.get('text', '') for r in data_a.get('requirements', [])}
+        reqs_b = {r.get('id', ''): r.get('text', '') for r in data_b.get('requirements', [])}
+        
+        all_ids = set(reqs_a.keys()) | set(reqs_b.keys())
+        diffs = []
+        
+        for rid in sorted(all_ids):
+            text_a = reqs_a.get(rid)
+            text_b = reqs_b.get(rid)
+            if text_a != text_b:
+                diffs.append({
+                    'id': rid,
+                    'proposal_a': text_a,
+                    'proposal_b': text_b,
+                    'status': 'modified' if text_a and text_b else ('added' if text_b else 'removed')
+                })
+        
+        return {
+            'requirement_diffs': diffs,
+            'pricing_a': data_a.get('pricing'),
+            'pricing_b': data_b.get('pricing')
+        }

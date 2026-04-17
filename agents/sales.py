@@ -5,18 +5,22 @@ from dotenv import load_dotenv
 from langchain_groq import ChatGroq
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-from langchain_community.vectorstores import Chroma
+from langchain_chroma import Chroma
 
 load_dotenv()
+
+# Suppress noisy transformers warnings
+import logging
+logging.getLogger("transformers.modeling_utils").setLevel(logging.ERROR)
 
 
 class SalesAgent:
     """SalesAgent performs document ingestion, builds a vector store (Chroma),
     and uses an LLM to extract structured RFP information from the RFP text using RAG."""
 
-    def __init__(self, persist_directory: str = "chroma_db", model_name: str = "gpt-4o-mini"):
+    def __init__(self, persist_directory: str = "chroma_db", model_name: str = "gpt-4o-mini", embeddings=None):
         self.llm = ChatGroq(temperature=0, model=model_name)
-        self.embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
+        self.embeddings = embeddings or HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
         self.persistent_dir = persist_directory
 
     def _build_vector_store(self, text: str) -> Chroma:
@@ -40,6 +44,7 @@ class SalesAgent:
         )
         user_prompt = (
             "Extract the following from the context: client, submission_deadline (ISO or blank), "
+            "detected currency (e.g. USD, GBP, EUR or blank), "
             "a 1-2 sentence summary, and a list of requirements. "
             "Each requirement should be an object with 'id' and 'text' fields. "
             "Return ONLY valid JSON. If any field is missing, use empty string or empty list.\n\n"
@@ -52,9 +57,9 @@ class SalesAgent:
         prompt = system + "\n\n" + user_prompt.format(context=context_str)
 
         try:
-            resp = self.llm(prompt)
+            resp = self.llm.invoke(prompt)
             # LLM returns ChatGeneration; get text
-            text_response = resp.generations[0][0].text if hasattr(resp, 'generations') else str(resp)
+            text_response = resp.content if hasattr(resp, 'content') else str(resp)
             json_start = text_response.find('{')
             json_text = text_response[json_start:]
             data = json.loads(json_text)

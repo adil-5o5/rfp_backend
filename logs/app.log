@@ -1,0 +1,111 @@
+2026-04-17 18:49:07.663 | ERROR    | backend.main:run_orchestrator:101 - Error during orchestrator run: OrchestratorAgent.run_and_export() got an unexpected keyword argument 'persona'
+Traceback (most recent call last):
+
+  File "C:\Python313\Lib\threading.py", line 1014, in _bootstrap
+    self._bootstrap_inner()
+    │    └ <function Thread._bootstrap_inner at 0x0000017D7CEBA200>
+    └ <WorkerThread(AnyIO worker thread, started 20796)>
+  File "C:\Python313\Lib\threading.py", line 1043, in _bootstrap_inner
+    self.run()
+    │    └ <function WorkerThread.run at 0x0000017D35A205E0>
+    └ <WorkerThread(AnyIO worker thread, started 20796)>
+  File "C:\Users\adil5\AppData\Roaming\Python\Python313\site-packages\anyio\_backends\_asyncio.py", line 1002, in run
+    result = context.run(func, *args)
+             │       │   │      └ ()
+             │       │   └ functools.partial(<function generate_proposal.<locals>.run_orchestrator at 0x0000017D35F8D580>)
+             │       └ <method 'run' of '_contextvars.Context' objects>
+             └ <_contextvars.Context object at 0x0000017D35FE2600>
+
+> File "C:\project 001\rfp_agent\vortex_rfp_agent\backend\main.py", line 98, in run_orchestrator
+    orch_instance.run_and_export(pdf_path, output_file, persona=persona)
+    │             │              │         │                    └ 'Executive'
+    │             │              │         └ 'outputs\\proposal_rfp_test_input.pdf'
+    │             │              └ 'uploads\\rfp_test_input.pdf'
+    │             └ <function OrchestratorAgent.run_and_export at 0x0000017D34159620>
+    └ <agents.orchestrator.OrchestratorAgent object at 0x0000017D34909FD0>
+
+TypeError: OrchestratorAgent.run_and_export() got an unexpected keyword argument 'persona'
+2026-04-17 18:49:23.055 | ERROR    | backend.main:run_orchestrator:122 - Error during final orchestrator run: OrchestratorAgent.run_and_export() got an unexpected keyword argument 'persona'
+Traceback (most recent call last):
+
+  File "C:\Python313\Lib\threading.py", line 1014, in _bootstrap
+    self._bootstrap_inner()
+    │    └ <function Thread._bootstrap_inner at 0x0000017D7CEBA200>
+    └ <WorkerThread(AnyIO worker thread, started 20796)>
+  File "C:\Python313\Lib\threading.py", line 1043, in _bootstrap_inner
+    self.run()
+    │    └ <function WorkerThread.run at 0x0000017D35A205E0>
+    └ <WorkerThread(AnyIO worker thread, started 20796)>
+  File "C:\Users\adil5\AppData\Roaming\Python\Python313\site-packages\anyio\_backends\_asyncio.py", line 1002, in run
+    result = context.run(func, *args)
+             │       │   │      └ ()
+             │       │   └ functools.partial(<function generate_final_proposal.<locals>.run_orchestrator at 0x0000017D35F8D080>)
+             │       └ <method 'run' of '_contextvars.Context' objects>
+             └ <_contextvars.Context object at 0x0000017D35F99380>
+
+> File "C:\project 001\rfp_agent\vortex_rfp_agent\backend\main.py", line 119, in run_orchestrator
+    orch_instance.run_and_export(pdf_path, output_file, user_feedback=user_feedback, persona=persona)
+    │             │              │         │                          │                      └ 'Executive'
+    │             │              │         │                          └ {'requirements': [{'id': 'REQ-1', 'text': 'TEST INPUT — UNSTRUCTURED / REALISTIC CLIENT BRIEF\nSubject: Need app for water de...
+    │             │              │         └ 'outputs\\proposal_rfp_test_input.pdf'
+    │             │              └ 'uploads\\rfp_test_input.pdf'
+    │             └ <function OrchestratorAgent.run_and_export at 0x0000017D34159620>
+    └ <agents.orchestrator.OrchestratorAgent object at 0x0000017D34909FD0>
+
+TypeError: OrchestratorAgent.run_and_export() got an unexpected keyword argument 'persona'
+2026-04-17 18:59:04.039 | ERROR    | backend.main:run_orchestrator:101 - Error during orchestrator run: OrchestratorAgent.run_and_export() got an unexpected keyword argument 'persona'
+Traceback (most recent call last):
+
+  File "C:\Python313\Lib\threading.py", line 1014, in _bootstrap
+    self._bootstrap_inner()
+    │    └ <function Thread._bootstrap_inner at 0x000002103837A200>
+    └ <WorkerThread(AnyIO worker thread, started 6044)>
+  File "C:\Python313\Lib\threading.py", line 1043, in _bootstrap_inner
+    self.run()
+    │    └ <function WorkerThread.run at 0x0000021070F7C7C0>
+    └ <WorkerThread(AnyIO worker thread, started 6044)>
+  File "C:\Users\adil5\AppData\Roaming\Python\Python313\site-packages\anyio\_backends\_asyncio.py", line 1002, in run
+    result = context.run(func, *args)
+             │       │   │      └ ()
+             │       │   └ functools.partial(<function generate_proposal.<locals>.run_orchestrator at 0x00000210714F1760>)
+             │       └ <method 'run' of '_contextvars.Context' objects>
+             └ <_contextvars.Context object at 0x0000021071553E80>
+
+> File "C:\project 001\rfp_agent\vortex_rfp_agent\backend\main.py", line 98, in run_orchestrator
+    orch_instance.run_and_export(pdf_path, output_file, persona=persona)
+    │             │              │         │                    └ 'Executive'
+    │             │              │         └ 'outputs\\proposal_rfp_test_input.pdf'
+    │             │              └ 'uploads\\rfp_test_input.pdf'
+    │             └ <function OrchestratorAgent.run_and_export at 0x000002106F6B5800>
+    └ <agents.orchestrator.OrchestratorAgent object at 0x000002106FE69FD0>
+
+TypeError: OrchestratorAgent.run_and_export() got an unexpected keyword argument 'persona'
+2026-04-17 19:00:11.127 | ERROR    | backend.main:run_orchestrator:122 - Error during final orchestrator run: OrchestratorAgent.run_and_export() got an unexpected keyword argument 'persona'
+Traceback (most recent call last):
+
+  File "C:\Python313\Lib\threading.py", line 1014, in _bootstrap
+    self._bootstrap_inner()
+    │    └ <function Thread._bootstrap_inner at 0x000002103837A200>
+    └ <WorkerThread(AnyIO worker thread, started 6044)>
+  File "C:\Python313\Lib\threading.py", line 1043, in _bootstrap_inner
+    self.run()
+    │    └ <function WorkerThread.run at 0x0000021070F7C7C0>
+    └ <WorkerThread(AnyIO worker thread, started 6044)>
+  File "C:\Users\adil5\AppData\Roaming\Python\Python313\site-packages\anyio\_backends\_asyncio.py", line 1002, in run
+    result = context.run(func, *args)
+             │       │   │      └ ()
+             │       │   └ functools.partial(<function generate_final_proposal.<locals>.run_orchestrator at 0x0000021076932A20>)
+             │       └ <method 'run' of '_contextvars.Context' objects>
+             └ <_contextvars.Context object at 0x000002107156B500>
+
+> File "C:\project 001\rfp_agent\vortex_rfp_agent\backend\main.py", line 119, in run_orchestrator
+    orch_instance.run_and_export(pdf_path, output_file, user_feedback=user_feedback, persona=persona)
+    │             │              │         │                          │                      └ 'Trusted Advisor'
+    │             │              │         │                          └ {'requirements': [{'id': 'REQ-1', 'text': 'TEST INPUT — UNSTRUCTURED / REALISTIC CLIENT BRIEF\nSubject: Need app for water de...
+    │             │              │         └ 'outputs\\proposal_rfp_test_input.pdf'
+    │             │              └ 'uploads\\rfp_test_input.pdf'
+    │             └ <function OrchestratorAgent.run_and_export at 0x000002106F6B5800>
+    └ <agents.orchestrator.OrchestratorAgent object at 0x000002106FE69FD0>
+
+TypeError: OrchestratorAgent.run_and_export() got an unexpected keyword argument 'persona'
+2026-04-18 02:44:16.774 | ERROR    | backend.main:extract_requirements:83 - Extraction failed: Already borrowed

@@ -1,0 +1,702 @@
+[
+    {
+        "id": 1,
+        "category": "Hardware",
+        "item_name": "Dell PowerEdge T440 Intel Xeon 16C, 64GB RAM, 4TB RAID",
+        "unit": "Each",
+        "standard_rate": 5200.0
+    },
+    {
+        "id": 2,
+        "category": "Hardware",
+        "item_name": "Dell PowerEdge R640 Dual Xeon Silver, 128GB RAM, NVMe",
+        "unit": "Each",
+        "standard_rate": 7850.0
+    },
+    {
+        "id": 3,
+        "category": "Hardware",
+        "item_name": "Vortex Standard PC Intel i5-13500, 16GB RAM, 512GB SSD",
+        "unit": "Each",
+        "standard_rate": 1150.0
+    },
+    {
+        "id": 4,
+        "category": "Hardware",
+        "item_name": "Vortex Pro Laptop 14\" IPS, i7-1370P, 32GB RAM, 1TB SSD",
+        "unit": "Each",
+        "standard_rate": 1650.0
+    },
+    {
+        "id": 5,
+        "category": "Hardware",
+        "item_name": "SonicWALL TZ470 Gigabit Security Gateway, DPI/SSL",
+        "unit": "Each",
+        "standard_rate": 950.0
+    },
+    {
+        "id": 6,
+        "category": "Hardware",
+        "item_name": "Meraki MS120-24P 24-Port Managed PoE+ L2 Switch",
+        "unit": "Each",
+        "standard_rate": 1850.0
+    },
+    {
+        "id": 7,
+        "category": "Hardware",
+        "item_name": "Ubiquiti U6 Pro Wi-Fi 6 Access Point (Dual-Band)",
+        "unit": "Each",
+        "standard_rate": 220.0
+    },
+    {
+        "id": 8,
+        "category": "Hardware",
+        "item_name": "Synology RS1221+ 8-Bay Rackmount NAS, 32TB Raw",
+        "unit": "Each",
+        "standard_rate": 2400.0
+    },
+    {
+        "id": 9,
+        "category": "Hardware",
+        "item_name": "APC Smart-UPS 1500 Rackmount Battery Backup/Surge",
+        "unit": "Each",
+        "standard_rate": 650.0
+    },
+    {
+        "id": 10,
+        "category": "Hardware",
+        "item_name": "Logitech Rally Bar All-in-One 4K Video Conference",
+        "unit": "Each",
+        "standard_rate": 2990.0
+    },
+    {
+        "id": 11,
+        "category": "Hardware",
+        "item_name": "Cisco ISR 4331 Integrated Services Router (SD-WAN)",
+        "unit": "Each",
+        "standard_rate": 3200.0
+    },
+    {
+        "id": 12,
+        "category": "Hardware",
+        "item_name": "Poly VVX 250 4-Line Basic IP Desk Phone",
+        "unit": "Each",
+        "standard_rate": 185.0
+    },
+    {
+        "id": 13,
+        "category": "Hardware",
+        "item_name": "HP LaserJet MFP Color Laser Print/Scan/Copy",
+        "unit": "Each",
+        "standard_rate": 890.0
+    },
+    {
+        "id": 14,
+        "category": "Hardware",
+        "item_name": "Zebra ZT230 Industrial Thermal Label Printer",
+        "unit": "Each",
+        "standard_rate": 1100.0
+    },
+    {
+        "id": 15,
+        "category": "Hardware",
+        "item_name": "StarTech 42U Rack 4-Post Open Frame Server Cabinet",
+        "unit": "Each",
+        "standard_rate": 550.0
+    },
+    {
+        "id": 16,
+        "category": "Software",
+        "item_name": "M365 Bus. Premium Productivity + Advanced Security",
+        "unit": "User/Mo",
+        "standard_rate": 22.0
+    },
+    {
+        "id": 17,
+        "category": "Software",
+        "item_name": "SentinelOne EDR AI-Powered Endpoint Protection",
+        "unit": "Device/Mo",
+        "standard_rate": 8.5
+    },
+    {
+        "id": 18,
+        "category": "Software",
+        "item_name": "Veeam Backup Suite Backup & Replication Enterprise",
+        "unit": "VM/Year",
+        "standard_rate": 450.0
+    },
+    {
+        "id": 19,
+        "category": "Software",
+        "item_name": "Vortex RMM Agent Remote Monitoring & Auto-Patch",
+        "unit": "Device/Mo",
+        "standard_rate": 12.0
+    },
+    {
+        "id": 20,
+        "category": "Software",
+        "item_name": "Duo MFA Standard Multi-Factor Authentication",
+        "unit": "User/Mo",
+        "standard_rate": 3.0
+    },
+    {
+        "id": 21,
+        "category": "Software",
+        "item_name": "Windows Server 2022 Standard Edition (16-Core License)",
+        "unit": "License",
+        "standard_rate": 920.0
+    },
+    {
+        "id": 22,
+        "category": "Software",
+        "item_name": "SQL Server 2022 Standard Runtime (Per Core)",
+        "unit": "License",
+        "standard_rate": 1850.0
+    },
+    {
+        "id": 23,
+        "category": "Software",
+        "item_name": "Adobe Creative Cloud Full Suite All Apps License",
+        "unit": "User/Mo",
+        "standard_rate": 85.0
+    },
+    {
+        "id": 24,
+        "category": "Software",
+        "item_name": "QuickBooks Enterprise Desktop Hosting (5-User)",
+        "unit": "Annual",
+        "standard_rate": 4200.0
+    },
+    {
+        "id": 25,
+        "category": "Software",
+        "item_name": "CrowdStrike Falcon Next-Gen Antivirus + MDR",
+        "unit": "Device/Mo",
+        "standard_rate": 15.0
+    },
+    {
+        "id": 26,
+        "category": "Software",
+        "item_name": "Zoom Rooms Video Conf. System License",
+        "unit": "Room/Mo",
+        "standard_rate": 49.0
+    },
+    {
+        "id": 27,
+        "category": "Software",
+        "item_name": "Teramind DLP Data Loss Prevention & Monitoring",
+        "unit": "User/Mo",
+        "standard_rate": 25.0
+    },
+    {
+        "id": 28,
+        "category": "Software",
+        "item_name": "KnowBe4 SAT Security Awareness Training",
+        "unit": "User/Year",
+        "standard_rate": 18.0
+    },
+    {
+        "id": 29,
+        "category": "Software",
+        "item_name": "Bitdefender GZ GravityZone Elite Security",
+        "unit": "Device/Mo",
+        "standard_rate": 6.0
+    },
+    {
+        "id": 30,
+        "category": "Software",
+        "item_name": "Acronis Cyber Prot. Unified Backup and Cyber Sec",
+        "unit": "GB/Mo",
+        "standard_rate": 0.15
+    },
+    {
+        "id": 31,
+        "category": "Network",
+        "item_name": "SFP+ 10G Module Multi-mode Fiber Transceiver",
+        "unit": "Each",
+        "standard_rate": 45.0
+    },
+    {
+        "id": 32,
+        "category": "Network",
+        "item_name": "Cat6a Patch Cable 7ft Shielded Snagless (Blue)",
+        "unit": "Each",
+        "standard_rate": 12.0
+    },
+    {
+        "id": 33,
+        "category": "Network",
+        "item_name": "Fiber Jumper LC-LC 3m OM4 Duplex Multimode",
+        "unit": "Each",
+        "standard_rate": 18.0
+    },
+    {
+        "id": 34,
+        "category": "Network",
+        "item_name": "Patch Panel 48-Port Cat6a Shielded Rackmount",
+        "unit": "Each",
+        "standard_rate": 240.0
+    },
+    {
+        "id": 35,
+        "category": "Network",
+        "item_name": "Vertical Cable Mgr 42U Finger Duct Manager",
+        "unit": "Each",
+        "standard_rate": 110.0
+    },
+    {
+        "id": 36,
+        "category": "Network",
+        "item_name": "PDU Power Strip 12-Outlet Rackmount 15A",
+        "unit": "Each",
+        "standard_rate": 85.0
+    },
+    {
+        "id": 37,
+        "category": "Network",
+        "item_name": "Outdoor AP Bridge 5GHz Long-Range Point-to-Point",
+        "unit": "Each",
+        "standard_rate": 150.0
+    },
+    {
+        "id": 38,
+        "category": "Network",
+        "item_name": "PoE Injector 802.3at Gigabit (30W)",
+        "unit": "Each",
+        "standard_rate": 35.0
+    },
+    {
+        "id": 39,
+        "category": "Network",
+        "item_name": "KVM Console 1U Rackmount 8-Port Switch",
+        "unit": "Each",
+        "standard_rate": 950.0
+    },
+    {
+        "id": 40,
+        "category": "Network",
+        "item_name": "Console Cable USB to RJ45 Cisco Rollover",
+        "unit": "Each",
+        "standard_rate": 22.0
+    },
+    {
+        "id": 41,
+        "category": "Security",
+        "item_name": "YubiKey 5C Hardware MFA Security Key",
+        "unit": "Each",
+        "standard_rate": 55.0
+    },
+    {
+        "id": 42,
+        "category": "Security",
+        "item_name": "IP Camera (Bullet) 4MP Night Vision, PoE, Weatherproof",
+        "unit": "Each",
+        "standard_rate": 240.0
+    },
+    {
+        "id": 43,
+        "category": "Security",
+        "item_name": "Network Video Rec. 16-Channel NVR w/ 8TB HDD",
+        "unit": "Each",
+        "standard_rate": 1250.0
+    },
+    {
+        "id": 44,
+        "category": "Security",
+        "item_name": "Biometric Entry Fingerprint/Card Reader Access",
+        "unit": "Each",
+        "standard_rate": 450.0
+    },
+    {
+        "id": 45,
+        "category": "Security",
+        "item_name": "Magnetic Lock 600lb Holding Force Door Lock",
+        "unit": "Each",
+        "standard_rate": 180.0
+    },
+    {
+        "id": 46,
+        "category": "Security",
+        "item_name": "SSL Certificate Wildcard DV (Annual)",
+        "unit": "Year",
+        "standard_rate": 120.0
+    },
+    {
+        "id": 47,
+        "category": "Security",
+        "item_name": "Dark Web Monitor Identity Breach Alerting",
+        "unit": "Domain/Mo",
+        "standard_rate": 50.0
+    },
+    {
+        "id": 48,
+        "category": "Security",
+        "item_name": "DNS Filter Agent Web Content Filtering (Umbrella)",
+        "unit": "User/Mo",
+        "standard_rate": 4.5
+    },
+    {
+        "id": 49,
+        "category": "Security",
+        "item_name": "Email Gateway Spam/Phishing Filter (Barracuda)",
+        "unit": "User/Mo",
+        "standard_rate": 3.5
+    },
+    {
+        "id": 50,
+        "category": "Security",
+        "item_name": "Pentest Audit Annual Network Security Review",
+        "unit": "Project",
+        "standard_rate": 4500.0
+    },
+    {
+        "id": 51,
+        "category": "Infrastructure",
+        "item_name": "Server Rack 12U Wall-mount Swing-out Cabinet",
+        "unit": "Each",
+        "standard_rate": 380.0
+    },
+    {
+        "id": 52,
+        "category": "Infrastructure",
+        "item_name": "Blanking Panel 1U Metal Rack Filler",
+        "unit": "Each",
+        "standard_rate": 15.0
+    },
+    {
+        "id": 53,
+        "category": "Infrastructure",
+        "item_name": "UPS Batt. Pack Expansion Battery for APC 3000",
+        "unit": "Each",
+        "standard_rate": 850.0
+    },
+    {
+        "id": 54,
+        "category": "Infrastructure",
+        "item_name": "Temp Sensor IP-based Environment Monitor",
+        "unit": "Each",
+        "standard_rate": 210.0
+    },
+    {
+        "id": 55,
+        "category": "Infrastructure",
+        "item_name": "Labeling Tape 24mm Industrial Vinyl (Yellow)",
+        "unit": "Each",
+        "standard_rate": 28.0
+    },
+    {
+        "id": 56,
+        "category": "Infrastructure",
+        "item_name": "Velcro Roll 75ft Hook & Loop Cable Tie",
+        "unit": "Each",
+        "standard_rate": 20.0
+    },
+    {
+        "id": 57,
+        "category": "Infrastructure",
+        "item_name": "Rack Shelf 1U Universal Fixed Shelf",
+        "unit": "Each",
+        "standard_rate": 45.0
+    },
+    {
+        "id": 58,
+        "category": "Infrastructure",
+        "item_name": "Cage Nuts 50-Pack M6 Screws/Nuts",
+        "unit": "Pack",
+        "standard_rate": 25.0
+    },
+    {
+        "id": 59,
+        "category": "Infrastructure",
+        "item_name": "Fire Extinguisher Clean Agent (Halotron) for IT",
+        "unit": "Each",
+        "standard_rate": 350.0
+    },
+    {
+        "id": 60,
+        "category": "Infrastructure",
+        "item_name": "Grounding Kit Server Rack Grounding Busbar",
+        "unit": "Each",
+        "standard_rate": 65.0
+    },
+    {
+        "id": 61,
+        "category": "Service",
+        "item_name": "Managed Support Tier 2/3 Desktop & Server Care",
+        "unit": "Device/Mo",
+        "standard_rate": 65.0
+    },
+    {
+        "id": 62,
+        "category": "Service",
+        "item_name": "Field Engineering On-site Dispatch (Business Hours)",
+        "unit": "Hour",
+        "standard_rate": 150.0
+    },
+    {
+        "id": 63,
+        "category": "Service",
+        "item_name": "Emergency Support After-hours / Weekend Response",
+        "unit": "Hour",
+        "standard_rate": 225.0
+    },
+    {
+        "id": 64,
+        "category": "Service",
+        "item_name": "Cloud Migration Azure/AWS Infrastructure Setup",
+        "unit": "Project",
+        "standard_rate": 7500.0
+    },
+    {
+        "id": 65,
+        "category": "Service",
+        "item_name": "Cable Drop (Cat6) Single Drop Install & Certify",
+        "unit": "Each",
+        "standard_rate": 250.0
+    },
+    {
+        "id": 66,
+        "category": "Service",
+        "item_name": "vCIO Advisory Strategic Roadmap & Budgeting",
+        "unit": "Mo",
+        "standard_rate": 1500.0
+    },
+    {
+        "id": 67,
+        "category": "Service",
+        "item_name": "New Hire Setup PC Imaging and User Profiling",
+        "unit": "Each",
+        "standard_rate": 150.0
+    },
+    {
+        "id": 68,
+        "category": "Service",
+        "item_name": "Project Mgmt. Technical Implementation Lead",
+        "unit": "Hour",
+        "standard_rate": 185.0
+    },
+    {
+        "id": 69,
+        "category": "Service",
+        "item_name": "Data Recovery Advanced HDD/SSD Recovery",
+        "unit": "Project",
+        "standard_rate": 950.0
+    },
+    {
+        "id": 70,
+        "category": "Service",
+        "item_name": "Compliance Prep HIPAA/SOC2 Audit Readiness",
+        "unit": "Project",
+        "standard_rate": 3800.0
+    },
+    {
+        "id": 71,
+        "category": "Peripheral",
+        "item_name": "Dual Monitor Arm Desk-mount Spring Tension",
+        "unit": "Each",
+        "standard_rate": 145.0
+    },
+    {
+        "id": 72,
+        "category": "Peripheral",
+        "item_name": "27\" 4K Monitor IPS Panel w/ USB-C Charging",
+        "unit": "Each",
+        "standard_rate": 450.0
+    },
+    {
+        "id": 73,
+        "category": "Peripheral",
+        "item_name": "Wireless KB/Mouse Logitech Business Combo (Bolt)",
+        "unit": "Each",
+        "standard_rate": 95.0
+    },
+    {
+        "id": 74,
+        "category": "Peripheral",
+        "item_name": "USB-C Dock Universal Dual Display Docking",
+        "unit": "Each",
+        "standard_rate": 240.0
+    },
+    {
+        "id": 75,
+        "category": "Peripheral",
+        "item_name": "HD Webcam 1080p w/ Privacy Shutter",
+        "unit": "Each",
+        "standard_rate": 110.0
+    },
+    {
+        "id": 76,
+        "category": "Peripheral",
+        "item_name": "Noise-Cancel Mic Wireless Bluetooth Office Headset",
+        "unit": "Each",
+        "standard_rate": 280.0
+    },
+    {
+        "id": 77,
+        "category": "Peripheral",
+        "item_name": "Privacy Filter 14\" Laptop Screen Protector",
+        "unit": "Each",
+        "standard_rate": 45.0
+    },
+    {
+        "id": 78,
+        "category": "Peripheral",
+        "item_name": "Laptop Bag TSA-Friendly 15\" Rugged Case",
+        "unit": "Each",
+        "standard_rate": 75.0
+    },
+    {
+        "id": 79,
+        "category": "Peripheral",
+        "item_name": "Smart Card Reader USB CAC/PIV Reader",
+        "unit": "Each",
+        "standard_rate": 35.0
+    },
+    {
+        "id": 80,
+        "category": "Peripheral",
+        "item_name": "External SSD 1TB Rugged Portable Storage",
+        "unit": "Each",
+        "standard_rate": 130.0
+    },
+    {
+        "id": 81,
+        "category": "Cloud",
+        "item_name": "Azure VM (B2s) 2 vCPU, 4GB RAM (Pay-as-you-go)",
+        "unit": "Hour",
+        "standard_rate": 0.04
+    },
+    {
+        "id": 82,
+        "category": "Cloud",
+        "item_name": "AWS S3 Storage Standard Object Storage",
+        "unit": "GB/Mo",
+        "standard_rate": 0.02
+    },
+    {
+        "id": 83,
+        "category": "Cloud",
+        "item_name": "Google Workspace Enterprise Plus Edition",
+        "unit": "User/Mo",
+        "standard_rate": 30.0
+    },
+    {
+        "id": 84,
+        "category": "Cloud",
+        "item_name": "Wasabi Storage Hot Cloud Storage (No Egress)",
+        "unit": "TB/Mo",
+        "standard_rate": 6.99
+    },
+    {
+        "id": 85,
+        "category": "Cloud",
+        "item_name": "Cloud Desktop (VDI) Azure Virtual Desktop (AVD)",
+        "unit": "User/Mo",
+        "standard_rate": 45.0
+    },
+    {
+        "id": 86,
+        "category": "Cloud",
+        "item_name": "SaaS Backup M365/Google Workspace Backup",
+        "unit": "User/Mo",
+        "standard_rate": 4.0
+    },
+    {
+        "id": 87,
+        "category": "Cloud",
+        "item_name": "Web Hosting Managed WordPress (Vortex Host)",
+        "unit": "Mo",
+        "standard_rate": 25.0
+    },
+    {
+        "id": 88,
+        "category": "Cloud",
+        "item_name": "Domain Registry .com / .net / .org (Annual)",
+        "unit": "Year",
+        "standard_rate": 20.0
+    },
+    {
+        "id": 89,
+        "category": "Cloud",
+        "item_name": "CDN Service Cloudflare Pro Performance",
+        "unit": "Mo",
+        "standard_rate": 20.0
+    },
+    {
+        "id": 90,
+        "category": "Cloud",
+        "item_name": "API Management Secure Endpoint Gateway",
+        "unit": "Mo",
+        "standard_rate": 250.0
+    },
+    {
+        "id": 91,
+        "category": "Misc",
+        "item_name": "Asset Tags Custom Metallic QR Barcodes",
+        "unit": "100-Pack",
+        "standard_rate": 120.0
+    },
+    {
+        "id": 92,
+        "category": "Misc",
+        "item_name": "Cleaning Kit Anti-static Foam & Compressed Air",
+        "unit": "Kit",
+        "standard_rate": 35.0
+    },
+    {
+        "id": 93,
+        "category": "Misc",
+        "item_name": "Tool Kit 50-Piece PC Repair Tech Set",
+        "unit": "Each",
+        "standard_rate": 115.0
+    },
+    {
+        "id": 94,
+        "category": "Misc",
+        "item_name": "Cable Ties 100-Pack 8-inch Nylon Black",
+        "unit": "Pack",
+        "standard_rate": 12.0
+    },
+    {
+        "id": 95,
+        "category": "Misc",
+        "item_name": "Power Cable 6ft C13 to NEMA 5-15P (10-Pack)",
+        "unit": "Pack",
+        "standard_rate": 60.0
+    },
+    {
+        "id": 96,
+        "category": "Misc",
+        "item_name": "Disposal Fee E-Waste Secure Recycling (PC)",
+        "unit": "Each",
+        "standard_rate": 25.0
+    },
+    {
+        "id": 97,
+        "category": "Misc",
+        "item_name": "Hard Drive Shred Secure Physical Destruction",
+        "unit": "Each",
+        "standard_rate": 15.0
+    },
+    {
+        "id": 98,
+        "category": "Misc",
+        "item_name": "Travel Expense Local Zone Dispatch Surcharge",
+        "unit": "Each",
+        "standard_rate": 45.0
+    },
+    {
+        "id": 99,
+        "category": "Misc",
+        "item_name": "Expedited Ship Overnight Hardware Replacement",
+        "unit": "Each",
+        "standard_rate": 125.0
+    },
+    {
+        "id": 100,
+        "category": "Misc",
+        "item_name": "Doc. Service Network Mapping & Site Survey",
+        "unit": "Project",
+        "standard_rate": 1200.0
+    }
+]

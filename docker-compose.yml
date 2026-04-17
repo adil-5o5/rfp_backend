@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  backend:
+    build: .
+    container_name: vortex_rfp_backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+      - ./uploads:/app/uploads
+      - ./outputs:/app/outputs
+      - ./logs:/app/logs
+      - ./chroma_db:/app/chroma_db
+    env_file:
+      - .env
+    restart: always
+
+networks:
+  default:
+    name: vortex_network
